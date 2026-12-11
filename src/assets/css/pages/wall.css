@@ -1,0 +1,133 @@
+.mur {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+.mur__titre {
+  font-size: 3rem;
+}
+.mur__grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-top: 1rem;
+}
+.mur__vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  border-radius: 0.25rem;
+  background: #FBF6EC;
+  box-shadow: 0.13rem 0.5rem 0.88rem -0.13rem rgba(43, 38, 34, 0.28);
+  text-align: center;
+}
+.mur__vide-texte {
+  font-family: "Caveat", cursive;
+  font-size: 1.88rem;
+  line-height: 1.1;
+}
+@media (min-width: 768px) {
+  .mur__grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .mur {
+    padding: 3.5rem 5rem 6rem;
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+  }
+  .mur__titre {
+    font-size: 4.5rem;
+  }
+  .mur__grille {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3.5rem 1.5rem;
+  }
+}
+
+.filtres {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.filtres .bouton {
+  min-height: 2.88rem;
+}
+.filtres__etat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  border: 0;
+}
+.filtres__legende {
+  float: left;
+  width: 100%;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.filtres__destinataire {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.filtres__select {
+  min-height: 2.88rem;
+  padding: 0 2.5rem 0 0.75rem;
+  border: 0.1rem solid #2B2622;
+  border-radius: 0.5rem;
+  background-color: #FBF6EC;
+  color: #2B2622;
+  font-weight: 500;
+  cursor: pointer;
+}
+.filtres__select:focus-visible {
+  outline: 0.13rem solid #B4533C;
+  outline-offset: 0.13rem;
+}
+.filtres__select option {
+  background: #FBF6EC;
+  color: #2B2622;
+}
+@media (min-width: 1024px) {
+  .filtres {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .filtres__select {
+    min-width: 15rem;
+  }
+}
+
+.filtre {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 0.1rem solid #2B2622;
+  border-radius: 62rem;
+  background: #FBF6EC;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filtre input {
+  position: absolute;
+  opacity: 0;
+}
+.filtre:has(input:checked) {
+  background: #2B2622;
+  color: #FBF6EC;
+}
+.filtre:has(input:focus-visible) {
+  outline: 0.13rem solid #B4533C;
+  outline-offset: 0.13rem;
+}

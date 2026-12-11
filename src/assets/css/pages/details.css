@@ -1,0 +1,92 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+.detail__retour {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.detail__retour:hover {
+  color: #B4533C;
+}
+.detail__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .detail {
+    gap: 2.5rem;
+    padding: 3rem 12.5rem 6rem;
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+  }
+  .detail__contenu {
+    flex-direction: row;
+    align-items: center;
+    gap: 3.5rem;
+  }
+  .detail .capsule {
+    flex: 0 0 35rem;
+  }
+}
+
+.capsule--grande .capsule__titre {
+  font-size: 2.13rem;
+}
+
+.carte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.5rem;
+  border-radius: 0.25rem;
+  background: #FBF6EC;
+  box-shadow: 0.13rem 0.5rem 0.88rem -0.13rem rgba(43, 38, 34, 0.28);
+  text-align: center;
+}
+.carte__petit {
+  font-size: 0.88rem;
+  color: #574D46;
+}
+.carte__grand {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 4rem;
+  line-height: 0.95;
+  color: #B4533C;
+}
+.carte__moyen {
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+.carte__texte {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 0.13rem solid #A9845B;
+  font-size: 0.88rem;
+  color: #574D46;
+}
+@media (min-width: 1024px) {
+  .carte {
+    gap: 0.38rem;
+    padding: 2.5rem;
+  }
+  .carte__grand {
+    font-size: 6rem;
+  }
+  .carte__moyen {
+    font-size: 1.25rem;
+  }
+}
+
+/*# sourceMappingURL=details.css.map */
