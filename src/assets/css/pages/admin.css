@@ -1,0 +1,651 @@
+/* ===========================================
+VARIABLES
+=========================================== */
+
+:root {
+  --fond: #F1F5F7;
+  --blanc: #FFFFFF;
+  --texte: #1C4E6D;
+  --texte-clair: #5B7A8E;
+  --rose: #E02A88;
+  --rose-fonce: #B81F6E;
+  --survol: #E6EEF2;
+  --bordure: #DCE6EC;
+  --bordure-champ: #8FA9B9;
+  --erreur: #C62828;
+  --erreur-clair: #FDECEC;
+  --verre: rgba(255, 255, 255, 0.4);
+  --police-titre: "Bricolage Grotesque", sans-serif;
+  --police-texte: "Manrope", sans-serif;
+}
+
+
+/* ===========================================
+GÉNÉRAL
+=========================================== */
+
+body {
+  color: var(--blanc);
+  font-family: var(--police-texte);
+}
+
+main {
+  padding: 1.5rem 1rem;
+}
+
+main *, main *::before, main *::after {
+  box-sizing: border-box;
+}
+
+header, footer {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  main {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+}
+
+
+/* ===========================================
+TITRES
+=========================================== */
+
+.connexion__titre, .liste__titre, .creation__titre {
+  margin: 0 0 1.25rem;
+  font-family: var(--police-titre);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.connexion__titre em, .creation__titre em {
+  color: var(--rose);
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  .connexion__titre, .liste__titre, .creation__titre {
+    font-size: 3.25rem;
+  }
+}
+
+
+/* ===========================================
+BOUTONS
+=========================================== */
+
+main .bouton {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 1px solid var(--texte);
+  border-radius: 62rem;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+main .btn {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  min-height: 3rem;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  gap: 12px;
+  cursor: pointer;
+}
+
+main .bouton--primaire {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--blanc);
+}
+
+main .bouton--primaire:hover {
+  background: var(--rose-fonce);
+}
+
+main .bouton--secondaire {
+  background: none;
+  border-color: var(--verre);
+  backdrop-filter: blur(12px);
+  color: var(--blanc);
+}
+
+main .bouton--secondaire:hover {
+  background: var(--blanc);
+  color: var(--texte);
+}
+
+.formulaire .bouton--secondaire {
+  border-color: var(--texte);
+  backdrop-filter: none;
+  color: var(--texte);
+}
+
+.formulaire .bouton--secondaire:hover {
+  background: var(--texte);
+  color: var(--blanc);
+}
+
+main .btn {
+  color: var(--blanc);
+}
+
+main .bouton:focus-visible, main .btn:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  main .bouton {
+    width: fit-content;
+  }
+}
+
+
+/* ===========================================
+ICÔNES
+=========================================== */
+
+.icone {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 1px solid;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.icone__image {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icone:hover {
+  color: var(--blanc);
+}
+
+.icone--neutre {
+  color: var(--blanc);
+  border-color: var(--verre);
+  backdrop-filter: blur(12px);
+}
+
+.icone--neutre:hover {
+  background: var(--blanc);
+  color: var(--texte);
+}
+
+.icone--danger {
+  color: var(--erreur);
+  border-color: var(--erreur);
+}
+
+.icone--danger:hover {
+  background: var(--erreur);
+}
+
+.icone:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+
+/* ===========================================
+CONNEXION ET FORMULAIRE ÉLÈVE
+=========================================== */
+
+.creation__retour {
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .connexion, .creation {
+    max-width: 36rem;
+    margin: 0 auto;
+  }
+}
+
+
+/* ===========================================
+CHAMPS
+=========================================== */
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--blanc);
+  border-radius: 1.25rem;
+  color: var(--texte);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.champ__label {
+  padding: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.champ__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  background: var(--blanc);
+  border: 1px solid var(--bordure-champ);
+  border-radius: 0.75rem;
+  color: var(--texte);
+  font: inherit;
+}
+
+.champ__input:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 1px;
+}
+
+.champ:has(.erreur) .champ__input {
+  border-color: var(--erreur);
+}
+
+.champ__choix {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.champ__choix input {
+  accent-color: var(--rose);
+}
+
+@media (min-width: 768px) {
+  .formulaire {
+    padding: 2rem;
+  }
+}
+
+
+/* ===========================================
+PHOTO
+=========================================== */
+
+.champ__photo {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.champ__aide {
+  margin: 0;
+  color: var(--texte-clair);
+  font-size: 0.88rem;
+}
+
+.champ__fichier {
+  width: 100%;
+  color: var(--texte-clair);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.champ__fichier::file-selector-button {
+  min-height: 2.75rem;
+  margin-right: 0.75rem;
+  padding: 0 1.25rem;
+  background: none;
+  border: 1px solid var(--texte);
+  border-radius: 62rem;
+  color: var(--texte);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.champ__fichier::file-selector-button:hover {
+  background: var(--texte);
+  color: var(--blanc);
+}
+
+.champ__fichier:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+  border-radius: 62rem;
+}
+
+
+/* ===========================================
+ÉTIQUETTES
+=========================================== */
+
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.38rem;
+}
+
+.etiquette {
+  position: relative;
+  padding: 0.63rem 1rem;
+  border: 1px solid var(--bordure-champ);
+  border-radius: 62rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.etiquette:hover {
+  background: var(--survol);
+}
+
+.etiquette:has(:checked) {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--blanc);
+}
+
+.etiquette:has(:focus-visible) {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.etiquette__case {
+  position: absolute;
+  opacity: 0;
+}
+
+
+/* ===========================================
+EXPÉRIENCES ET FORMATIONS
+=========================================== */
+
+.bloc {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bloc__titre {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.ligne {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--fond);
+  border-radius: 1rem;
+}
+
+.ligne textarea {
+  resize: vertical;
+}
+
+.ligne__retirer {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--erreur);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ligne__retirer:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .ligne {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ligne__large {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* ===========================================
+ERREURS
+=========================================== */
+
+.erreur {
+  margin: 0;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--erreur);
+}
+
+.erreur--globale {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--erreur-clair);
+  border-radius: 0.75rem;
+  font-size: 0.94rem;
+}
+
+
+/* ===========================================
+LISTE DES ÉLÈVES
+=========================================== */
+
+.liste__entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.liste__titre {
+  margin-bottom: 0.5rem;
+}
+
+.liste__total {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.liste__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.eleves {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eleve {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--blanc);
+  border-radius: 1.25rem;
+  color: var(--texte);
+  transition: background 0.2s;
+}
+
+.eleve:hover {
+  background: var(--survol);
+}
+
+.eleve__photo {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.eleve__infos {
+  flex: 1;
+  min-width: 0;
+}
+
+.eleve__nom {
+  color: inherit;
+  font-size: 1.13rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.eleve__nom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+}
+
+.eleve__nom:focus-visible {
+  outline: none;
+}
+
+.eleve__nom:focus-visible::after {
+  outline: 2px solid var(--rose);
+}
+
+.eleve__details {
+  margin: 0.25rem 0 0;
+  color: var(--texte-clair);
+  font-size: 0.88rem;
+}
+
+.eleve__supprimer {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .liste__actions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .eleves {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .eleve {
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .eleve__photo {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+
+/* ===========================================
+COMPÉTENCES ET LOGICIELS
+=========================================== */
+
+.gestion__groupes {
+  display: grid;
+  gap: 1rem;
+}
+
+.gestion .bloc__titre {
+  margin: 0;
+}
+
+.gestion__ajout {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.gestion__ajout .champ__input {
+  flex: 1;
+  min-width: 0;
+}
+
+.gestion__ajout .bouton {
+  width: fit-content;
+}
+
+.gestion__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gestion__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--bordure);
+}
+
+.gestion__item form {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .gestion__groupes {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

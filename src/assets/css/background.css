@@ -1,0 +1,81 @@
+/* ===========================================
+FOND ANIMÉ
+=========================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: #1c4e6d;
+}
+
+body:has(#decouvrir:not([hidden])) .background {
+    display: none;
+}
+
+.background__glass {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    backdrop-filter: blur(90px);
+    -webkit-backdrop-filter: blur(90px);
+    pointer-events: none;
+}
+
+.background__shapes {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.background__shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 60vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform-origin: left top;
+    will-change: transform;
+}
+
+.background__shape--blue {
+    background: #50b9a8;
+}
+
+.background__shape--white {
+    z-index: 2;
+    width: 30vw;
+    background: #ffffff;
+}
+
+.background__shape--purple {
+    background: #e02a88;
+}
+
+.background__shape--pink {
+    background: #ffffff50;
+}
+
+@media (min-width: 501px) {
+    .background__shape {
+        width: 32vw;
+    }
+
+    .background__shape--white {
+        width: 15vw;
+    }
+
+    .background__glass {
+        backdrop-filter: blur(120px);
+        -webkit-backdrop-filter: blur(120px);
+    }
+}
+
+@media (min-width: 1201px) {
+    .background__glass {
+        backdrop-filter: blur(140px);
+        -webkit-backdrop-filter: blur(200px);
+    }
+}

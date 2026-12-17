@@ -1,0 +1,226 @@
+/* ===========================================
+GLOBAL
+=========================================== */
+
+body {
+    max-width: 100%;
+    overflow: hidden; 
+}
+    
+
+
+/* ===========================================
+ÉCRANS
+=========================================== */
+
+.transition {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 15% 75%, #50b9a8, transparent 60%), radial-gradient(circle at 80% 20%, #e02a88, transparent 60%), radial-gradient(circle at 45% 35%, #ffffff66, transparent 45%), #1c4e6d;
+    pointer-events: none;
+    transform: translateY(-100%);
+}
+
+.transition.est-ferme {
+    pointer-events: auto;
+    animation: fermer 0.8s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.transition.est-ouvre {
+    animation: ouvrir 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.3s both;
+}
+
+.transition__logo {
+    width: 70%;
+}
+
+@keyframes ouvrir {
+    from {
+        transform: none;
+    }
+
+    50% {
+        filter: blur(10px);
+    }
+
+    to {
+        transform: translateY(-100%);
+        border-radius: 0 0 50% 50% / 0 0 20vh 20vh;
+    }
+}
+
+@keyframes fermer {
+    from {
+        transform: translateY(100%);
+        border-radius: 50% 50% 0 0 / 20vh 20vh 0 0;
+    }
+
+    50% {
+        filter: blur(10px);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .transition__logo {
+        width: 22%;
+    }
+}
+
+
+/* ===========================================
+CANVAS 3D
+=========================================== */
+
+body canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: block;
+}
+
+#canvas_div {
+    position: absolute;
+    display: inline-block;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    top: 0%;
+    left: 0%;
+    z-index: -1;
+}
+
+
+/* ===========================================
+BOUTONS
+=========================================== */
+
+.bouton {
+    display: inline-block;
+    padding: 0 4%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    backdrop-filter: blur(12px);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 360%;
+    text-align: center;
+    text-decoration: none;
+}
+
+.gris {
+    opacity: 0.6;
+}
+
+.bouton--secondaire {
+    display: grid;
+    place-items: center;
+    width: 12%;
+    padding: 0;
+    aspect-ratio: 1;
+}
+
+.bouton--secondaire svg {
+    width: 50%;
+    height: 50%;
+}
+
+@media (min-width: 768px) {
+    .bouton {
+        padding: 0 2%;
+    }
+
+    .bouton--secondaire {
+        width: 3.2%;
+        height: 3.2%;
+        padding: 0;
+    }
+}
+
+
+/* ===========================================
+HEADER
+=========================================== */
+
+.header__nav {
+    position: absolute;
+    z-index: 10;
+    top: 15%;
+    left: 0%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2%;
+}
+
+.lettering {
+    position: fixed;
+    top: 5%;
+    left: 50%;
+    width: 50%;
+    translate: -50% calc(var(--defilement, 0) * -1px);
+}
+
+@media (min-width: 768px) {
+    .header__nav {
+        top: 4%;
+        width: 95%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 1%;
+    }
+
+    .lettering {
+        top: 4%;
+        width: 10%;
+    }
+}
+
+
+/* ===========================================
+ACCUEIL
+=========================================== */
+
+.cta {
+    position: fixed;
+    right: 0;
+    bottom: 8%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cta .bouton {
+    width: 80%;
+}
+
+.cta .bouton + .bouton {
+    margin-top: 3%;
+}
+
+@media (min-width: 768px) {
+    .cta {
+        bottom: 10%;
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .cta .bouton {
+        width: auto;
+    }
+
+    .cta .bouton + .bouton {
+        margin-top: 0;
+        margin-left: 1%;
+    }
+}

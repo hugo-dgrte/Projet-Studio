@@ -1,0 +1,73 @@
+/* ===========================================
+QUESTIONNAIRE
+=========================================== */
+
+.questionnaire {
+    display: grid;
+    place-items: center;
+    height: 100dvh;
+}
+
+.questionnaire[hidden], .questionnaire__etape[hidden] {
+    display: none;
+}
+
+.questionnaire__formulaire {
+    width: min(90%, 520px);
+    text-align: center;
+}
+
+.questionnaire__etape {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.questionnaire__question {
+    margin: 0 auto;
+    padding: 0;
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.questionnaire__compteur {
+    margin: 0 0 12px;
+    color: white;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.questionnaire__choix {
+    width: 100%;
+    background: none;
+    font-family: inherit;
+    line-height: 1.3;
+    padding: 16px 20px;
+    cursor: pointer;
+}
+
+.questionnaire__choix:hover, .questionnaire__choix:focus-visible {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.questionnaire__retour {
+    margin-top: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: white;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+@media (min-width: 768px) {
+    .questionnaire__question {
+        font-size: 40px;
+    }
+}

@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@200..800&display=swap');
+
+body {
+	font-family: "Manrope", sans-serif;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+    margin: 0;
+}
+
+body:not(:has(#index:not([hidden]))) .header__nav .bouton {
+    display: none;
+}

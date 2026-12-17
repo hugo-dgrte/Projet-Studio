@@ -1,0 +1,258 @@
+/* ===========================================
+VARIABLES
+=========================================== */
+
+:root {
+    --verre: rgba(255, 255, 255, 0.18);
+    --bordure-verre: rgba(255, 255, 255, 0.45);
+    --police-titre: "Bricolage Grotesque", sans-serif;
+}
+
+
+/* ===========================================
+DÉTAILS
+=========================================== */
+
+.details {
+    position: relative;
+    padding: calc(45dvh + var(--taille) * 0.75) 5% 15vh;
+    overflow: clip;
+    pointer-events: none;
+}
+
+.details__fond {
+    position: absolute;
+    top: calc(45dvh + var(--taille) * 0.4);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(transparent, var(--couleur-fond) 30vh);
+    opacity: 0;
+    translate: 0 15vh;
+    transition: opacity 0.6s 0.25s, translate 0.6s 0.25s;
+}
+
+.caroussel.est-ouvert .details__fond {
+    opacity: 1;
+    translate: 0;
+    transition-delay: 0.6s;
+}
+
+
+/* ===========================================
+CARTE
+=========================================== */
+
+.fiche {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 40px 6% 48px;
+    border: 1px solid var(--bordure-verre);
+    border-radius: 24px;
+    background: var(--verre);
+    backdrop-filter: blur(16px);
+    color: white;
+    text-align: center;
+    pointer-events: auto;
+    opacity: 0;
+    translate: 0 50px;
+    transition: opacity 0.5s, translate 0.5s;
+}
+
+.caroussel.est-ouvert .fiche {
+    opacity: 1;
+    translate: 0;
+    transition-delay: 0.9s;
+}
+
+.fiche__fermer {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--bordure-verre);
+    border-radius: 50%;
+    background: none;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.fiche__fermer:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+    .fiche {
+        padding: 56px 8% 64px;
+    }
+}
+
+
+/* ===========================================
+EN-TÊTE
+=========================================== */
+
+.fiche__nom {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.fiche__metier {
+    margin: 4px 0 16px;
+    color: var(--couleur);
+    font-family: var(--police-titre);
+    font-size: clamp(40px, 11vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.fiche__contacts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.fiche__statut {
+    margin: 16px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.fiche__accroche {
+    max-width: 380px;
+    margin: 28px auto 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+    .fiche__nom {
+        font-size: 16px;
+    }
+
+    .fiche__accroche {
+        font-size: 15px;
+    }
+}
+
+
+/* ===========================================
+SECTIONS
+=========================================== */
+
+.fiche__section {
+    margin-top: 48px;
+}
+
+.fiche__titre {
+    margin: 0 0 20px;
+    color: var(--couleur);
+    font-family: var(--police-titre);
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.fiche__pastilles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fiche__pastille {
+    padding: 4px 12px;
+    border: 1px solid var(--bordure-verre);
+    border-radius: 50px;
+    background: var(--verre);
+    color: white;
+    font-size: 12px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+    .fiche__section {
+        margin-top: 64px;
+    }
+
+    .fiche__titre {
+        font-size: 28px;
+    }
+}
+
+
+/* ===========================================
+PARCOURS
+=========================================== */
+
+.fiche__parcours {
+    display: grid;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.fiche__intitule {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fiche__structure {
+    margin: 2px 0 0;
+    font-size: 14px;
+}
+
+.fiche__detail {
+    margin: 2px 0 0;
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+@media (min-width: 768px) {
+    .fiche__parcours {
+        padding: 0 8%;
+    }
+
+    .fiche__intitule {
+        font-size: 20px;
+    }
+}
+
+
+/* ===========================================
+PORTFOLIO
+=========================================== */
+
+.fiche__portfolio {
+    margin-top: 48px;
+    padding: 0 28px;
+}
+
+@media (min-width: 768px) {
+    .fiche__portfolio {
+        margin-top: 64px;
+    }
+}

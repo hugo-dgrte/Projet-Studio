@@ -1,0 +1,545 @@
+/* ===========================================
+VARIABLES
+=========================================== */
+
+@property --repli {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --souris-x {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+@property --souris-y {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+@property --couleur {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #E02A88;
+}
+
+@property --couleur-fond {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #F2589B;
+}
+
+@property --couleur-claire {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #F06AAB;
+}
+
+@property --couleur-onde {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #F7A8CD;
+}
+
+:root {
+    --taille: min(70vw, 50vh);
+    --espace: 1.6;
+    --ecart: 0;
+    --grossir: 0;
+    --defilement: 0;
+    --couleur: #E02A88;
+    --couleur-fond: #F2589B;
+    --couleur-claire: #F06AAB;
+    --couleur-onde: #F7A8CD;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --taille: min(40vw, 55vh);
+        --espace: 1.4;
+    }
+}
+
+
+/* ===========================================
+CARROUSEL
+=========================================== */
+
+.caroussel {
+    position: relative;
+    height: 100dvh;
+    overflow: clip;
+    scrollbar-width: none;
+    transition: opacity 0.5s, --repli 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.5s, --couleur 0.6s 0s, --couleur-fond 0.6s 0s, --couleur-claire 0.6s 0s, --couleur-onde 0.6s 0s;
+}
+
+.caroussel.est-ouvert {
+    --repli: 1;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transition-delay: 0s, 0s;
+}
+
+.caroussel__albums {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    perspective: 1200px;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+}
+
+.caroussel__albums:hover {
+    cursor: pointer;
+}
+
+.caroussel__albums:active {
+    cursor: grabbing;
+}
+
+
+.caroussel:has(.album.est-actif[data-specialite="1"]) {
+    --couleur: #1C4E6D;
+    --couleur-fond: #4A82A8;
+    --couleur-claire: #4A82A8;
+    --couleur-onde: #A9C8DD;
+}
+
+.caroussel:has(.album.est-actif[data-specialite="3"]) {
+    --couleur: #2A9C8A;
+    --couleur-fond: #5CC4B3;
+    --couleur-claire: #7FD3C5;
+    --couleur-onde: #BFE9E1;
+}
+
+
+/* ===========================================
+FOND
+=========================================== */
+
+.caroussel__scene {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45dvh, var(--couleur-claire), var(--couleur) 60vmax);
+    pointer-events: none;
+}
+
+.caroussel__ondes {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 45dvh;
+    transition: scale 1.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.caroussel.est-change .caroussel__ondes {
+    scale: 0;
+    transition: scale 0.4s cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+.onde {
+    position: absolute;
+    top: 45dvh;
+    left: 50%;
+    width: 150vmax;
+    height: 150vmax;
+    translate: -50% -50%;
+    background: radial-gradient(circle, transparent 30%, var(--couleur-onde) 50%, transparent 70%);
+    animation: onde 4.5s ease-out infinite;
+}
+
+.onde--deux {
+    animation-delay: -1.5s;
+}
+
+.onde--trois {
+    animation-delay: -3s;
+}
+
+.caroussel__fondu {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#ffffff00 52.5%, #ffffff0d 67.5%, #ffffff26 82.5%, #ffffff59 99%, #ffffff99 115.5%, #ffffffd9 133.5%, #ffffff 150%);
+}
+
+.caroussel__grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+@keyframes onde {
+    from {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+
+/* ===========================================
+ALBUMS
+=========================================== */
+
+.album {
+    --cote: clamp(-1, var(--ecart), 1);
+    --distance: max(var(--cote), -1 * var(--cote));
+
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: var(--taille);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+    cursor: inherit;
+    transform:
+        translate(-50%, -50%)
+        translateX(calc(var(--ecart) * (1 - var(--repli)) * var(--taille) * var(--espace)))
+        translateZ(calc(var(--distance) * var(--taille) * -0.83 - var(--repli) * var(--taille) * 0.3))
+        rotateY(calc(var(--cote) * (1 - var(--repli)) * -23deg))
+        rotateZ(calc(var(--cote) * (1 - var(--repli)) * 7.5deg))
+        scale(calc(1 + var(--repli) * var(--grossir)))
+        rotateX(calc(var(--souris-y) * (1 - var(--repli)) * -18deg))
+        rotateY(calc(var(--souris-x) * (1 - var(--repli)) * 18deg));
+    transition: --souris-x 0.3s, --souris-y 0.3s, visibility 0s;
+}
+
+.album.est-actif {
+    --grossir: 0.1;
+    z-index: 1;
+}
+
+.caroussel.est-ouvert .album:not(.est-actif) {
+    visibility: hidden;
+    transition-delay: 0.8s;
+}
+
+.album:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 6px;
+}
+
+.album img {
+    position: absolute;
+    pointer-events: none;
+}
+
+.album__template {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.album__photo {
+    bottom: 0;
+    left: 1.2%;
+    width: 97.6%;
+    height: 97.6%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+.album__reflet {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    height: 100%;
+    scale: 1 -1;
+    mask-image: linear-gradient(transparent 65%, rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+}
+
+
+/* ===========================================
+LECTEUR
+=========================================== */
+
+.lecteur {
+    position: absolute;
+    top: calc(45% + var(--taille) / 2);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 2%;
+    box-sizing: border-box;
+    width: calc(var(--taille) * 0.9);
+    padding: 2% 4%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    backdrop-filter: blur(12px);
+    color: white;
+    transform: translate(-50%, -50%);
+    translate: 0 calc(var(--repli) * var(--taille) * 0.05);
+    z-index: 1;
+}
+
+.lecteur button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.lecteur__ouvrir {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    text-align: left;
+}
+
+.lecteur__ouvrir::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.lecteur__lecture {
+    flex-shrink: 0;
+    width: 14px;
+    height: auto;
+}
+
+.lecteur__texte {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.lecteur__titre, .lecteur__infos {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lecteur__titre {
+    font-size: 16px;
+}
+
+.lecteur__infos {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.lecteur__bouton {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.lecteur__bouton svg {
+    width: 16px;
+    height: 16px;
+}
+
+.lecteur button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+    .lecteur {
+        width: calc(var(--taille) * 0.8);
+        padding: 0.8% 1.6%;
+        gap: 1%;
+    }
+
+    .lecteur__lecture {
+        width: 17px;
+    }
+
+    .lecteur__bouton {
+        width: 36px;
+        height: 36px;
+    }
+
+    .lecteur__bouton svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+
+/* ===========================================
+FILTRE
+=========================================== */
+
+.filtre {
+    position: fixed;
+    top: 15%;
+    left: 50%;
+    z-index: 10;
+    translate: -50%;
+    color: white;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.caroussel.est-ouvert .filtre {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.filtre__ouvrir {
+    display: block;
+    padding: 0 24px;
+    list-style: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.filtre__ouvrir::-webkit-details-marker {
+    display: none;
+}
+
+.filtre__formulaire {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    display: grid;
+    gap: 16px;
+    width: min(85vw, 420px);
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 24px;
+    backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.15);
+    translate: -50%;
+}
+
+.filtre__groupe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.filtre__groupe legend {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.filtre__groupe label {
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filtre__groupe input {
+    position: absolute;
+    opacity: 0;
+}
+
+.filtre__groupe label:has(:checked) {
+    background: white;
+    color: #E02A88;
+}
+
+.filtre__groupe label:has(:focus-visible) {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.filtre__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.filtre__actions .bouton {
+    flex: 1;
+    padding: 0;
+    border-color: white;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+@media (min-width: 768px) {
+    .filtre {
+        top: 4%;
+        right: 5%;
+        left: auto;
+        translate: none;
+    }
+
+    .filtre__formulaire {
+        right: 0;
+        left: auto;
+        translate: none;
+    }
+}
+
+.caroussel__vide {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 80%;
+    margin: 0;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    translate: -50% -50%;
+}
+
+.caroussel__vide a {
+    color: inherit;
+}
+
+
+/* ===========================================
+RETOUR
+=========================================== */
+
+.caroussel__retour {
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    z-index: 1;
+    width: 80%;
+    translate: -50% 0;
+    transition: opacity 0.4s, translate 0.4s, visibility 0.4s;
+}
+
+.caroussel.est-ouvert .caroussel__retour {
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% 20px;
+}
+
+@media (min-width: 768px) {
+    .caroussel__retour {
+        display: none;
+    }
+}
